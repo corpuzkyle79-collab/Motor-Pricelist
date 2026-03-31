@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Motor Pricelist</title>
+</head>
+<body>
+
+<h2>🏍 Motor Pricelist</h2>
+
+<button onclick="adminLogin()">Admin</button>
+
+<div id="adminPanel" style="display:none;">
+    <h3>Add Motor</h3>
+    Name: <input type="text" id="name"><br>
+    Price: <input type="number" id="price"><br>
+    Engine: <input type="text" id="engine"><br>
+    Type: <input type="text" id="type"><br>
+    <button onclick="addMotor()">Add</button>
+</div>
+
+<hr>
+
+<h3>Compare Motor Specs</h3>
+<select id="motor1"></select>
+<select id="motor2"></select>
+<button onclick="compare()">Compare</button>
+
+<div id="compareResult"></div>
+
+<hr>
+
+<h3>Monthly Payment</h3>
+<select id="motor"></select><br><br>
+
+Downpayment: <input type="number" id="dp"><br><br>
+
+Months:
+<select id="months">
+    <option value="12">12</option>
+    <option value="18">18</option>
+    <option value="24">24</option>
+    <option value="30">30</option>
+    <option value="36">36</option>
+</select><br><br>
+
+<button onclick="compute()">Compute</button>
+
+<p id="result"></p>
+
+<script>
+
+const PASSWORD = "admin123";
+
+let motors = [
+
+{name:"Barako Electric FI",price:101900},
+{name:"Barako Kick FI",price:96500},
+{name:"Barako II B",price:95500},
+{name:"Barako II A",price:91500},
+{name:"Brusky",price:75000},
+{name:"CT150",price:69500},
+{name:"CT125",price:58700},
+{name:"CT100 Elec Start",price:56700},
+{name:"CT100 B",price:54200},
+
+{name:"Raider R150 Pro",price:146400},
+{name:"Raider R150 Blade Edition",price:130000},
+{name:"Raider R150 FI",price:124900},
+{name:"Gixxer FI",price:104900},
+{name:"Access 125 Ride Connect",price:93900},
+{name:"Access 125",price:84900},
+{name:"Burgman Street",price:92400},
+{name:"Burgman",price:83400},
+{name:"Avenis",price:80400},
+{name:"Skydrive Crossover",price:73900},
+{name:"Smash Disc FI",price:72400},
+{name:"Smash Disc",price:68400},
+{name:"Smash Drum FI",price:67400},
+{name:"Smash Spokes",price:63400},
+
+{name:"XSR155",price:182000},
+{name:"NMAX ABS Techmax",price:175900},
+{name:"NMAX ABS Ver.3",price:155900},
+{name:"Aerox 155 SP",price:163900},
+{name:"Aerox 155 New",price:125900},
+{name:"Sniper 155 R",price:145900},
+{name:"Sniper 155",price:125900},
+{name:"Mio Gravis",price:84900},
+{name:"Mio Fazzio",price:93900},
+{name:"Mio Gear S",price:84400},
+{name:"Mio Gear",price:79400},
+{name:"Mio i 125 S",price:82900},
+{name:"Mio i 125",price:77900},
+{name:"YTX 125",price:57900},
+
+{name:"CBR150",price:183900},
+{name:"ADV 350",price:306000},
+{name:"ADV 160 Roadsync",price:174900},
+{name:"ADV 160 ABS",price:167400},
+{name:"ADV 160",price:161900},
+{name:"ADV 160 Old Promo",price:147900},
+{name:"PCX 160 Roadsync",price:154900},
+{name:"PCX 160",price:147900},
+{name:"PCX 160 Standard",price:133400},
+{name:"Winner X Racing Promo",price:133900},
+{name:"Winner X STD",price:123900},
+{name:"Click 160",price:108900},
+{name:"Giorno",price:101900},
+{name:"XR150",price:97900},
+{name:"Click 125 Special Edition",price:86900},
+{name:"Click 125",price:82400},
+{name:"Beat 110 STD Premium",price:74400},
+{name:"Beat 110 STD",price:72400},
+{name:"NWOW",price:58900},
+{name:"XRM125 Motard FI",price:76900},
+{name:"XRM125 RS FI",price:75900},
+{name:"XRM125 DSX",price:75400},
+{name:"XRM125 DS",price:71900},
+{name:"Wave 110 RSX Disc",price:64900},
+{name:"Wave 110 RSX Drum",price:62900},
+{name:"TMX150 Supremo",price:78900},
+{name:"TMX125 Euro 3",price:56900},
+
+{name:"Like 125 New",price:93500},
+{name:"Skytown 150",price:118500},
+{name:"Dollar 150",price:129800},
+{name:"Like 150 Old",price:129800},
+{name:"Like 150 New",price:134000},
+
+{name:"Dominar 150",price:142900},
+{name:"Dominar 150 S",price:142900},
+{name:"Dominar 150 R",price:148900},
+{name:"Maxima C",price:242800},
+{name:"Maxima Cargo",price:230800},
+{name:"RE 4S FI",price:205800},
+
+{name:"Xpulse (1)",price:130000},
+{name:"Hunk (1)",price:89900},
+{name:"Zoom (1)",price:59900},
+
+{name:"Xpulse (2)",price:140000},
+{name:"Hunk (2)",price:99900},
+{name:"Zoom (2)",price:69900}
+
+];
+
+// ADMIN
+function adminLogin(){
+    let pass = prompt("Enter password:");
+    if(pass === PASSWORD){
+        document.getElementById("adminPanel").style.display="block";
+    }
+}
+
+// LOAD
+function load(){
+    let m1 = document.getElementById("motor1");
+    let m2 = document.getElementById("motor2");
+    let m = document.getElementById("motor");
+
+    m1.innerHTML=""; m2.innerHTML=""; m.innerHTML="";
+
+    motors.forEach((motor,i)=>{
+        m1.innerHTML += `<option value="${i}">${motor.name}</option>`;
+        m2.innerHTML += `<option value="${i}">${motor.name}</option>`;
+        m.innerHTML += `<option value="${i}">${motor.name}</option>`;
+    });
+}
+load();
+
+// COMPARE
+function compare(){
+    let a = motors[motor1.value];
+    let b = motors[motor2.value];
+
+    document.getElementById("compareResult").innerHTML =
+    `<b>${a.name}</b> - ₱${a.price}<br><br>
+     <b>${b.name}</b> - ₱${b.price}`;
+}
+
+// COMPUTE
+function compute(){
+    let m = motors[motor.value];
+    let dp = parseFloat(document.getElementById("dp").value);
+    let months = parseInt(document.getElementById("months").value);
+
+    let mult = {12:1.24,18:1.36,24:1.48,30:1.60,36:1.72};
+
+    let monthly = ((m.price - dp) * mult[months]) / months;
+    monthly = Math.round(monthly);
+
+    document.getElementById("result").innerText = "Monthly: ₱" + monthly;
+}
+
+</script>
+
+</body>
+</html>
